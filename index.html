@@ -54,6 +54,7 @@
     <section class="news section" aria-labelledby="news-title">
       <h2 id="news-title"><span class="en">News</span><span class="zh">最近动态</span></h2>
       <ul class="news-list">
+        <li><time datetime="2026-12-01">2026.12.01</time><span class="en">Our <a href="https://arxiv.org/abs/2611.39288">DexMimicAnything preprint</a> is out. Watch the <a href="https://dexmimicanything.github.io/#demos">robot screw in a light bulb and drive a nail</a>.</span><span class="zh">我们的 <a href="https://arxiv.org/abs/2611.39288">DexMimicAnything 预印本</a>已发布。<a href="https://dexmimicanything.github.io/#demos">观看灵巧手拧灯泡、钉钉子的演示</a>。</span></li>
         <li><time datetime="2026-10-23">2026.10.23</time><span class="en">The <a href="https://github.com/wuji-technology/toporetarget">official code for TopoRetarget</a> (CoRL 2026) is now open source!</span><span class="zh">TopoRetarget（CoRL 2026）<a href="https://github.com/wuji-technology/toporetarget">官方代码</a>已开源！</span></li>
         <li><time datetime="2026-09-05">2026.09.05</time><span class="en">Our paper <a href="https://toporetarget2026.github.io/TopoRetarget/">TopoRetarget</a> was accepted to <a href="https://openreview.net/forum?id=9w3PEC3XLg">CoRL 2026</a> as a poster!</span><span class="zh">我们的论文 <a href="https://toporetarget2026.github.io/TopoRetarget/">TopoRetarget</a> 被 <a href="https://openreview.net/forum?id=9w3PEC3XLg">CoRL 2026</a> 录用为海报论文！</span></li>
         <li><time datetime="2026-06">2026.06</time><span class="en">Our work <a href="https://toporetarget2026.github.io/TopoRetarget/">TopoRetarget</a> is out! Preserving hand–object interactions for dexterous manipulation.</span><span class="zh">我们的工作 <a href="https://toporetarget2026.github.io/TopoRetarget/">TopoRetarget</a> 已发布，面向灵巧操作的人手–物体交互保持重定向。</span></li>
@@ -64,7 +65,18 @@
 
     <section id="research" class="section" aria-labelledby="research-title">
       <div class="section-heading"><h2 id="research-title"><span class="en">Research &amp; Publications</span><span class="zh">研究与论文</span></h2><span class="section-note"><span class="en">* Equal contribution</span><span class="zh">* 共同贡献</span></span></div>
-      <article class="publication">
+      <article id="dma" class="publication">
+        <a class="publication-image" href="https://dexmimicanything.github.io/" aria-label="DexMimicAnything project website"><img src="dexmimicanything.jpg" alt="A Wuji Hand 2 using a screwdriver at a workbench" width="800" height="450" loading="lazy"></a>
+        <div>
+          <h3><a href="https://dexmimicanything.github.io/">DexMimicAnything: Learning Generalizable In-Hand Manipulation Skills from Human Demonstrations</a></h3>
+          <p class="authors">Han Yang*, <strong>Jielin Wu*</strong>, Liang Heng*, Xiangrui Jiang, Siqiao Huang, Yide Liu, Guanqi He, Xiaohan Liu</p>
+          <p class="venue"><a href="https://arxiv.org/abs/2611.39288">arXiv:2611.39288</a> · <span class="en">Preprint, 2026</span><span class="zh">预印本，2026</span></p>
+          <p class="en">Using 40.1 hours of human demonstrations from DexEmpla, we trained a single policy to track how the hand and object move together. On a Wuji Hand 2, it performs six tool-use tasks with previously unseen tools.</p>
+          <p class="zh">我们用 DexEmpla 的 40.1 小时人类示教数据训练了一个策略，让灵巧手同时跟踪手和物体的运动。在舞肌灵巧手 2 上，同一策略使用训练中未见的工具完成了六项任务。</p>
+          <div class="resource-links"><a href="https://arxiv.org/pdf/2611.39288">PDF</a><a href="https://dexmimicanything.github.io/"><span class="en">Project</span><span class="zh">项目主页</span></a><a href="https://dexmimicanything.github.io/#video"><span class="en">Video</span><span class="zh">演示视频</span></a></div>
+        </div>
+      </article>
+      <article class="publication publication-text">
         <a class="publication-image" href="https://toporetarget2026.github.io/TopoRetarget/" aria-label="TopoRetarget project website"><img src="toporetarget.jpg" alt="TopoRetarget collage showing dexterous manipulation demonstrations across robot hands" width="960" height="540" loading="lazy"></a>
         <div>
           <h3><a href="https://toporetarget2026.github.io/TopoRetarget/">TopoRetarget: Interaction-Preserving Retargeting for Dexterous Manipulation</a></h3>
@@ -124,8 +136,8 @@
     <section id="experience" class="section" aria-labelledby="experience-title">
       <div class="section-heading"><h2 id="experience-title"><span class="en">Experience</span><span class="zh">经历</span></h2><a class="section-note" href="cv.html" data-cv-link><span class="en">Full CV ↗</span><span class="zh">完整履历 ↗</span></a></div>
       <div class="experience-row"><span class="period"><span class="en">2026.05–Present</span><span class="zh">2026.05–至今</span></span><div><h3><a href="https://group.iiis.tsinghua.edu.cn/~marslab/">MARS Lab, <span class="en">Tsinghua University</span><span class="zh">清华大学</span></a></h3><p class="en">Research Assistant · Advisor: <a href="https://hangzhaomit.github.io/">Prof. Hang Zhao</a></p><p class="zh">研究助理 · 指导老师：<a href="https://hangzhaomit.github.io/">赵行老师</a></p><p class="en">Reinforcement learning for dexterous manipulation.</p><p class="zh">基于强化学习的灵巧操作研究。</p>
-        <p class="en"><strong>DexMimicAnything (DMA).</strong> I lead algorithm development, data collection, and training for a policy that learns from human hand–object interactions to track a range of manipulation motions across different objects.</p>
-        <p class="zh"><strong>DexMimicAnything（DMA）。</strong>我负责算法开发、数据采集和训练，利用人手与物体的交互数据，让灵巧手在不同物体上跟踪多种操作动作。</p></div></div>
+        <p class="en"><strong><a href="#dma">DexMimicAnything (DMA)</a>.</strong> I led the project, overseeing algorithm development, data collection, and policy training.</p>
+        <p class="zh"><strong><a href="#dma">DexMimicAnything（DMA）</a>。</strong>作为项目负责人，我牵头完成了算法开发、数据采集与策略训练。</p></div></div>
       <div class="experience-row"><span class="period"><span class="en">2024–Present</span><span class="zh">2024–至今</span></span><div><h3><a href="https://www.halfmind.tech/">Halfmind Technology <span class="zh">哈夫迈德科技</span></a></h3><p class="en">Co-founder · Product development &amp; manufacturing</p><p class="zh">联合创始人 · 产品研发与量产</p></div></div>
       <div class="experience-row"><span class="period">2023.09–2024.02</span><div><h3><a href="https://strutt.inc/">Strutt Inc. <span class="zh">若创科技</span></a></h3><p class="en">Mechanical Engineer Intern · Chassis braking &amp; suspension for ev¹</p><p class="zh">机械结构工程师实习 · ev¹ 底盘制动与悬架系统</p></div></div>
     </section>
