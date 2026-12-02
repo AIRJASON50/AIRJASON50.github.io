@@ -30,14 +30,30 @@
     .lang-switch button.active { background: var(--accent); color: #fff; font-weight: 700; }
 
     /* Header — left-aligned modern style */
-    .header { padding: 28px 32px 20px; border-bottom: 3px solid var(--accent); }
+    .header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px 24px;
+      padding: 28px 32px 20px;
+      border-bottom: 3px solid var(--accent);
+    }
     .header h1 { font-family: var(--font-header); font-size: 28px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.01em; }
     .header .title { font-size: 12px; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
-    .header .contact { font-size: 12px; color: var(--text-tertiary); margin-top: 8px; display: flex; flex-wrap: wrap; gap: 2px 0; }
+    .header .contact { font-size: 12px; color: var(--text-tertiary); margin-top: 8px; display: flex; flex-wrap: wrap; gap: 3px 14px; }
     .header .contact a { color: var(--text-primary); text-decoration: none; font-weight: 500; }
     .header .contact a:hover { color: var(--accent); }
-    .header .contact .sep { margin: 0 8px; color: #d1d5db; }
-    .name-accent { display: none; }
+    .wechat-qr {
+      display: grid;
+      justify-items: center;
+      width: fit-content;
+      color: var(--text-secondary);
+      font-size: 11px;
+      text-decoration: none;
+      break-inside: avoid;
+    }
+    .wechat-qr img { display: block; width: 104px; height: auto; }
+    .wechat-qr:hover, .wechat-qr:focus-visible { text-decoration: underline; }
 
     /* Two-column body */
     .body-wrap { display: flex; min-height: 100%; }
@@ -99,8 +115,15 @@
     .sidebar .entry { margin-bottom: 8px; }
     .sidebar .entry ul li { font-size: 12px; }
 
-    @media print { body { background: none; } .resume { margin: 0; box-shadow: none; } .lang-switch { display: none; } .sidebar { background: #f9fafb !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
-    @media (max-width: 700px) {
+    @media print {
+      body { background: none; }
+      .resume { margin: 0; box-shadow: none; }
+      .lang-switch { display: none; }
+      .wechat-qr img { width: 26mm; }
+      .sidebar { background: #f9fafb !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    @media screen and (max-width: 700px) {
+      .header { grid-template-columns: minmax(0, 1fr); }
       .body-wrap { flex-direction: column; }
       .sidebar { width: 100%; border-left: none; border-top: 1px solid var(--border); }
       .resume { margin: 0; }
@@ -124,29 +147,24 @@
 <div class="resume">
 
   <header class="header">
-    <h1><span class="en">Jielin Wu</span><span class="zh">吴杰霖</span></h1>
-    <div class="name-accent"></div>
-    <div class="title">
-      <span class="en">Robot Learning · Dexterous Manipulation · Sim-to-Real</span>
-      <span class="zh">机器人学习 · 灵巧操作 · 仿真到实物迁移</span>
+    <div>
+      <h1><span class="en">Jielin Wu</span><span class="zh">吴杰霖</span></h1>
+      <div class="title">
+        <span class="en">Robot Learning · Dexterous Manipulation · Sim-to-Real</span>
+        <span class="zh">机器人学习 · 灵巧操作 · 仿真到实物迁移</span>
+      </div>
+      <div class="contact">
+        <a href="mailto:airjason50@gmail.com">airjason50@gmail.com</a>
+        <span>136-2695-1757</span>
+        <span class="en">Shenzhen, China</span><span class="zh">深圳</span>
+        <a href="https://github.com/AIRJASON50">github.com/AIRJASON50</a>
+        <a href="https://scholar.google.com/citations?user=GMuQ-scAAAAJ"><span class="en">Google Scholar</span><span class="zh">谷歌学术</span></a>
+      </div>
     </div>
-    <div class="contact">
-      <a href="mailto:airjason50@gmail.com">airjason50@gmail.com</a>
-      <span class="sep">|</span>
-      <span>136-2695-1757</span>
-      <span class="sep">|</span>
-      <span class="en">Shenzhen, China</span><span class="zh">深圳</span>
-      <span class="sep">|</span>
-      <a href="https://github.com/AIRJASON50">github.com/AIRJASON50</a>
-      <span class="sep" aria-hidden="true">|</span>
-      <a href="https://scholar.google.com/citations?user=GMuQ-scAAAAJ"><span class="en">Google Scholar</span><span class="zh">谷歌学术</span></a>
-      <span class="sep" aria-hidden="true">|</span>
-      <a href="https://openreview.net/profile?id=~Jielin_Wu2">OpenReview</a>
-      <span class="sep" aria-hidden="true">|</span>
-      <a href="https://ieeexplore.ieee.org/author/37089229226"><span class="en">IEEE Author</span><span class="zh">IEEE 作者主页</span></a>
-      <span class="sep" aria-hidden="true">|</span>
-      <a href="https://orcid.org/0009-0006-6224-4803">ORCID</a>
-    </div>
+    <a class="wechat-qr" href="wechat-qr.png">
+      <img src="wechat-qr.png" width="104" height="104" alt="">
+      <span class="en">WeChat QR code</span><span class="zh">微信二维码</span>
+    </a>
   </header>
 
   <div class="body-wrap">
