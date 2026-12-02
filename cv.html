@@ -64,7 +64,7 @@
     strong { font-weight: 700; }
     @page {
       size: A4;
-      margin: 17mm 18mm;
+      margin: 15mm 18mm;
       @bottom-center { content: counter(page); font: 9pt "CV Serif", Georgia, serif; color: #111; }
     }
     @media print {
@@ -72,13 +72,13 @@
       .cv-tools { display: none; }
       .resume { width: auto; max-width: none; margin: 0; padding: 0; }
       h1 { font-size: 27pt; }
-      h2 { font-size: 14pt; margin-top: 11pt; margin-bottom: 5pt; }
+      h2 { font-size: 14pt; margin-top: 9pt; margin-bottom: 4pt; }
       .cv-header { padding-bottom: 8pt; }
       .entry { grid-template-columns: 94pt minmax(0, 1fr); column-gap: 12pt; }
-      .entry { margin-bottom: 7.5pt; }
+      .entry { margin-bottom: 6pt; }
       .date { font-size: 9.25pt; }
       .publication-links { font-size: 9.5pt; }
-      .publication { margin-bottom: 10pt; }
+      .publication { margin-bottom: 7pt; }
       #research { break-before: page; }
       a { color: #164eb5; }
     }
@@ -103,7 +103,7 @@
     <button type="button" onclick="setLang('en')" aria-pressed="true">EN</button>
     <button type="button" onclick="setLang('zh')" aria-pressed="false">中文</button>
   </div>
-  <span><a class="en" href="Jielin_Wu_CV_en.pdf?v=cv-20261202b" download>Download PDF</a><a class="zh" href="Jielin_Wu_CV_zh.pdf?v=cv-20261202b" download>下载 PDF</a></span>
+  <span><a class="en" href="Jielin_Wu_CV_en.pdf?v=wuji-20261202" download>Download PDF</a><a class="zh" href="Jielin_Wu_CV_zh.pdf?v=wuji-20261202" download>下载 PDF</a></span>
   <button type="button" onclick="window.print()"><span class="en">Print / Save PDF</span><span class="zh">打印 / 保存 PDF</span></button>
 </nav>
 <main class="resume">
@@ -134,16 +134,24 @@
 </div></div>
 </section>
 <section class="section" id="appointments">
-<h2><span class="en">Research and Industry Appointments</span><span class="zh">科研与实习经历</span></h2>
+<h2><span class="en">Research Experience</span><span class="zh">科研经历</span></h2>
 <div class="entry "><div class="date"><span class="en">2026.05 — Present</span><span class="zh">2026.05 — 至今</span></div><div class="entry-body"><div class="entry-title"><a href="https://group.iiis.tsinghua.edu.cn/~marslab/"><span class="en">MARS Lab, Tsinghua University</span><span class="zh">清华大学 MARS Lab</span></a></div>
 <div class="entry-sub"><span class="en">Research Assistant · Advisor: <a href="https://hangzhaomit.github.io/">Prof. Hang Zhao</a></span><span class="zh">研究助理 · 指导老师：<a href="https://hangzhaomit.github.io/">赵行老师</a></span></div>
 <div class="entry-sub"><span class="en">Institute for Interdisciplinary Information Sciences (IIIS)</span><span class="zh">清华大学交叉信息研究院</span></div>
 </div></div>
 <div class="entry"><div class="date"><span class="en">2025.10 — Present</span><span class="zh">2025.10 — 至今</span></div>
-<div class="entry-body"><div class="entry-title">Wuji Tech</div>
+<div class="entry-body"><div class="entry-title"><span class="en">Wuji Tech</span><span class="zh">舞肌科技</span></div>
 <div class="entry-sub"><span class="en">Reinforcement Learning Algorithm Intern</span><span class="zh">强化学习算法实习生</span></div>
-<ul class="en"><li>Developing reinforcement learning algorithms for dexterous manipulation. Core contributor to <a href="https://github.com/wuji-technology/wuji-mjlab">Wuji-MJLab</a>, an open-source reinforcement learning framework.</li></ul>
-<ul class="zh"><li>开发面向灵巧操作的强化学习算法，担任开源强化学习框架 <a href="https://github.com/wuji-technology/wuji-mjlab">Wuji-MJLab</a> 的核心贡献者。</li></ul>
+<ul class="en">
+  <li>Core contributor to Wuji’s reinforcement learning algorithms. Led development of the training platform and brought multiple projects to public release, including <a href="https://www.xiaohongshu.com/explore/6ae30af3000000002c0013c9?xsec_token=ABI7vklZC547SQaQDrraD6Z9bY2940ZoulLns_uu5Q-l0=&amp;xsec_source=pc_user">robotic pen spinning</a>. Contributed to <a href="https://github.com/wuji-technology/wuji-mjlab">Wuji-MJLab</a>, built on the open-source <a href="https://github.com/mujocolab/mjlab">mjlab</a> reinforcement learning framework.</li>
+  <li>As a core developer, implemented and open-sourced <a href="https://toporetarget2026.github.io/TopoRetarget/">TopoRetarget</a>, a high-performance motion retargeting algorithm for dexterous hands.</li>
+  <li>Led <a href="https://dexmimicanything.github.io/">DexMimicAnything (DMA)</a>, a general-purpose motion tracking controller for dexterous manipulation. Built the in-house data collection pipeline for hand–object interactions and led policy training, hardware deployment, and evaluation.</li>
+</ul>
+<ul class="zh">
+  <li>作为强化学习算法核心贡献者，主导训练平台搭建与研发，带领团队完成并发布多个项目，包括<a href="https://www.xiaohongshu.com/explore/6ae30af3000000002c0013c9?xsec_token=ABI7vklZC547SQaQDrraD6Z9bY2940ZoulLns_uu5Q-l0=&amp;xsec_source=pc_user">灵巧手转笔</a>。参与开发 <a href="https://github.com/wuji-technology/wuji-mjlab">Wuji-MJLab</a>，该项目基于开源强化学习框架 <a href="https://github.com/mujocolab/mjlab">mjlab</a>。</li>
+  <li>担任高性能灵巧手运动重定向算法 <a href="https://toporetarget2026.github.io/TopoRetarget/">TopoRetarget</a> 的主要开发者，负责算法实现与代码开源。</li>
+  <li>牵头 <a href="https://dexmimicanything.github.io/">DexMimicAnything（DMA）</a> 项目，研发面向灵巧操作的通用运动跟踪控制器。搭建内部手–物交互数据采集管线，负责策略训练、真机部署与评测。</li>
+</ul>
 </div></div>
 </section>
 <section class="section" id="interests">
@@ -174,7 +182,7 @@
 <p class="publication-links"><a href="https://ieeexplore.ieee.org/document/9665086"><span class="en">Paper</span><span class="zh">论文</span></a> · <a href="https://doi.org/10.1109/M2VIP49856.2021.9665086">DOI</a></p></div></div>
 </section>
 <section class="section" id="research">
-<h2><span class="en">Research Experience</span><span class="zh">科研经历</span></h2>
+<h2><span class="en">Research Projects</span><span class="zh">研究课题</span></h2>
 <div class="entry "><div class="date"><span class="en">2024.09 — Present</span><span class="zh">2024.09 — 至今</span></div><div class="entry-body"><div class="entry-title"><span class="en">Dexterous Manipulation Research</span><span class="zh">灵巧操作研究</span></div>
 <div class="entry-sub"><span class="en">Graduate Researcher · Advisor: Prof. Max Q.-H. Meng</span><span class="zh">硕士研究生 · 导师：孟庆虎 教授</span></div>
 <div class="entry-sub"><span class="en">Shenzhen Key Lab of Perception &amp; Intelligence, Southern University of Science and Technology</span><span class="zh">深圳市感知与智能重点实验室（南方科技大学）</span></div>
