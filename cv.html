@@ -29,7 +29,7 @@
     }
     * { box-sizing: border-box; }
     html { color: #111; background: #fff; }
-    body { margin: 0; font: 14px/1.36 "CV Serif", "Noto Serif CJK SC", Georgia, serif; }
+    body { margin: 0; font: 15px/1.46 "CV Serif", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif; }
     html[lang="zh"] .en, html[lang="en"] .zh { display: none; }
     a { color: #164eb5; text-decoration: none; overflow-wrap: anywhere; }
     a:hover { text-decoration: underline; }
@@ -40,26 +40,32 @@
     .cv-tools button { color: #164eb5; background: #fff; border: 1px solid #b9b9b9; border-radius: 3px; padding: 4px 8px; }
     .lang-switch { display: flex; gap: 4px; }
     .lang-switch button[aria-pressed="true"] { color: #111; border-color: #111; }
-    .resume { max-width: 774px; margin: 36px auto 56px; padding: 0 40px; }
-    .cv-header { padding-bottom: 15px; border-bottom: 1px solid #d9d9d9; }
-    h1 { font-size: 36px; line-height: 1.12; font-weight: 600; margin: 0 0 14px; }
-    .contact { font-style: normal; }
-    .contact-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 16px; }
-    .contact-row + .contact-row { margin-top: 5px; }
+    .resume { --date-width: 116px; --column-gap: 15px; max-width: 774px; margin: 36px auto 56px; padding: 0 40px; }
+    .cv-header { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 20px; padding-bottom: 14px; border-bottom: 1px solid #d9d9d9; }
+    h1 { font-size: 36px; line-height: 1.12; font-weight: 600; margin: 0; }
+    .contact { font-size: .9em; font-style: normal; text-align: end; }
+    .contact-row { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 2px 14px; }
+    .contact-row + .contact-row { margin-top: 2px; }
     h2 { font-size: 19px; line-height: 1.2; font-weight: 700; margin: 21px 0 10px; break-after: avoid; }
-    .entry { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 18px; margin: 0 0 10px; break-inside: avoid; }
-    .date { min-width: 0; font-size: 12.5px; line-height: 1.5; padding-top: 1px; }
+    .entry { display: grid; grid-template-columns: var(--date-width) minmax(0, 1fr); align-items: baseline; column-gap: var(--column-gap); margin: 0 0 11px; break-inside: avoid; }
+    .date { color: #494949; font-size: .9em; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+    .date small { display: block; font-size: .92em; }
     .entry-title { font-weight: 600; }
     .entry-title a { color: inherit; }
-    .entry-sub { margin-top: 1px; }
+    .entry-sub { margin-top: 1px; color: #383838; }
     ul { margin: 3px 0 0; padding-left: 17px; }
     li { margin: 2px 0; }
     p { margin: 0; }
-    .publication { margin-bottom: 13px; }
-    .publication-citation { margin-bottom: 2px; }
-    .publication-venue { margin-top: 2px; }
-    .publication-note, .publication-links { margin-top: 3px; }
-    .publication-links { font-size: 12.5px; }
+    .publication { margin-bottom: 12px; }
+    .paper-title { font-weight: 600; line-height: 1.24; }
+    .paper-title a { color: inherit; }
+    .authors { margin-top: 2px; }
+    .paper-details, .paper-note, .contribution-note { font-size: .92em; color: #454545; }
+    .paper-details, .paper-note { margin-top: 2px; }
+    .school-name, .contribution-note { margin-inline-start: calc(var(--date-width) + var(--column-gap)); }
+    .school-name { margin-bottom: 3px; }
+    #research .entry { margin-bottom: 1.05em; }
+    #research .entry-body p + p { margin-top: 2px; }
     .plain .entry { margin-bottom: 5px; }
     strong { font-weight: 700; }
     @page {
@@ -68,18 +74,16 @@
       @bottom-center { content: counter(page); font: 9pt "CV Serif", Georgia, serif; color: #111; }
     }
     @media print {
-      body { font-size: 10pt; line-height: 1.27; }
+      body { font-size: 11pt; line-height: 1.38; }
+      html[lang="zh"] body { line-height: 1.47; }
       .cv-tools { display: none; }
-      .resume { width: auto; max-width: none; margin: 0; padding: 0; }
+      .resume { --date-width: 81pt; --column-gap: 12pt; width: auto; max-width: none; margin: 0; padding: 0; }
       h1 { font-size: 27pt; }
-      h2 { font-size: 14pt; margin-top: 9pt; margin-bottom: 4pt; }
+      h2 { font-size: 14pt; margin-top: 10pt; margin-bottom: 5pt; }
       .cv-header { padding-bottom: 8pt; }
-      .entry { grid-template-columns: 94pt minmax(0, 1fr); column-gap: 12pt; }
-      .entry { margin-bottom: 6pt; }
-      .date { font-size: 9.25pt; }
-      .publication-links { font-size: 9.5pt; }
+      .entry { margin-bottom: 5pt; }
+      .date { font-size: 9.5pt; }
       .publication { margin-bottom: 7pt; }
-      #research { break-before: page; }
       a { color: #164eb5; }
     }
     @media screen and (max-width: 600px) {
@@ -87,12 +91,14 @@
       .cv-tools { margin-top: 18px; padding: 0 20px; gap: 10px; flex-wrap: wrap; }
       .cv-tools > a { flex-basis: 100%; }
       .resume { margin: 28px auto 40px; padding: 0 20px; }
-      h1 { font-size: 32px; }
-      .contact-row { gap: 3px 12px; }
+      .cv-header { gap: 10px; }
+      h1 { font-size: clamp(25px, 6vw, 32px); }
+      .contact-row { gap: 2px 10px; }
       .entry { grid-template-columns: minmax(0, 1fr); gap: 3px; margin-bottom: 16px; }
       .date { color: #444; font-size: 13px; }
-      .date br { display: none; }
       .date:empty { display: none; }
+      .date small { display: inline; margin-inline-start: .3em; }
+      .school-name, .contribution-note { margin-inline-start: 0; }
     }
   </style>
 </head>
@@ -103,7 +109,7 @@
     <button type="button" onclick="setLang('en')" aria-pressed="true">EN</button>
     <button type="button" onclick="setLang('zh')" aria-pressed="false">中文</button>
   </div>
-  <span><a class="en" href="Jielin_Wu_CV_en.pdf?v=wuji-short-20261202" download>Download PDF</a><a class="zh" href="Jielin_Wu_CV_zh.pdf?v=wuji-short-20261202" download>下载 PDF</a></span>
+  <span><a class="en" href="Jielin_Wu_CV_en.pdf?v=academic-20261202" download>Download PDF</a><a class="zh" href="Jielin_Wu_CV_zh.pdf?v=academic-20261202" download>下载 PDF</a></span>
   <button type="button" onclick="window.print()"><span class="en">Print / Save PDF</span><span class="zh">打印 / 保存 PDF</span></button>
 </nav>
 <main class="resume">
@@ -121,25 +127,58 @@
       </div>
     </address>
   </header>
+<section class="section" id="interests">
+<h2><span class="en">Research Interests</span><span class="zh">研究方向</span></h2>
+<p><span class="en">Learning dexterous manipulation from human demonstrations through reinforcement learning and sim-to-real transfer, with the goal of surpassing human dexterity.</span><span class="zh">研究如何结合人类示教、强化学习与仿真到真机迁移，学习超越人手水平的灵巧操作技能。</span></p>
+</section>
 <section class="section" id="education">
 <h2><span class="en">Education</span><span class="zh">教育背景</span></h2>
-<div class="entry "><div class="date"><span class="en">2024.09 - 2027.06<br> (expected)</span><span class="zh">2024.09 - 2027.06<br>（预计）</span></div><div class="entry-body"><div class="entry-title"><span class="en">Southern University of Science and Technology</span><span class="zh">南方科技大学</span></div>
-<div class="entry-sub"><span class="en">M.Sc. Electronic Science &amp; Technology</span><span class="zh">硕士 · 电子科学与技术</span></div>
-<div class="entry-sub"><span class="en">Advisor: Prof. Max Q.-H. Meng</span><span class="zh">导师：孟庆虎 教授</span></div>
-
-</div></div>
-<div class="entry "><div class="date">2020.09 — 2024.06</div><div class="entry-body"><div class="entry-title"><span class="en">Southern University of Science and Technology</span><span class="zh">南方科技大学</span></div>
-<div class="entry-sub"><span class="en">B.Eng. Intelligent Manufacturing &amp; System Design</span><span class="zh">工学学士 · 智能制造与系统设计</span></div>
-
-</div></div>
+<p class="school-name entry-title"><span class="en">Southern University of Science and Technology (SUSTech)</span><span class="zh">南方科技大学</span></p>
+<div class="entry">
+  <div class="date">2024.09–2027.06<small><span class="en">(expected)</span><span class="zh">（预计）</span></small></div>
+  <div class="entry-body"><p><span class="en">M.Sc. in Electronic Science and Technology</span><span class="zh">硕士 · 电子科学与技术</span></p><p class="entry-sub"><span class="en">Advisor: Prof. Max Q.-H. Meng</span><span class="zh">导师：孟庆虎教授</span></p></div>
+</div>
+<div class="entry">
+  <div class="date">2020.09–2024.06</div>
+  <div class="entry-body"><p><span class="en">B.Eng. in Intelligent Manufacturing and System Design</span><span class="zh">工学学士 · 智能制造与系统设计</span></p></div>
+</div>
+</section>
+<section class="section" id="publications">
+<h2><span class="en">Publications</span><span class="zh">论文发表</span></h2>
+<div class="entry publication" id="dma">
+  <div class="date">2026</div>
+  <div class="entry-body">
+    <p class="paper-title"><a href="https://dexmimicanything.github.io/">DexMimicAnything: Learning Generalizable In-Hand Manipulation Skills from Human Demonstrations</a></p>
+    <p class="authors">Han Yang*, <strong>Jielin Wu*<span class="en"> (Project Lead)</span><span class="zh">（项目负责人）</span></strong>, Liang Heng*, Xiangrui Jiang, Siqiao Huang, Yide Liu, Guanqi He, Xiaohan Liu</p>
+    <p class="paper-details"><span class="en">Preprint</span><span class="zh">预印本</span> · <a href="https://arxiv.org/abs/2611.39288">arXiv:2611.39288</a> · <a href="https://arxiv.org/pdf/2611.39288">PDF</a></p>
+  </div>
+</div>
+<div class="entry publication">
+  <div class="date">2026</div>
+  <div class="entry-body">
+    <p class="paper-title"><a href="https://toporetarget2026.github.io/TopoRetarget/">TopoRetarget: Interaction-Preserving Retargeting for Dexterous Manipulation</a></p>
+    <p class="authors"><strong>Jielin Wu*</strong>, Shenzhe Yao*, Guanqi He*, Xiaohan Liu*, Zhaoqing Zeng, Xiangrui Jiang, Han Yang, Wentao Zhang, Hang Zhao</p>
+    <p class="paper-details"><a href="https://openreview.net/forum?id=9w3PEC3XLg">CoRL 2026</a> · <span class="en">Poster</span><span class="zh">海报论文</span> · <a href="https://arxiv.org/pdf/2606.16272">PDF</a> · <a href="https://github.com/wuji-technology/toporetarget"><span class="en">Code</span><span class="zh">代码</span></a></p>
+    <p class="paper-note"><span class="en">Also accepted at RSS 2026 workshops · <a href="https://dex-manipulation.github.io/rss2026/">Dexterous Manipulation</a> · <a href="https://sites.google.com/view/rss2026sim2realws/home">Closing the Sim2Real Gap</a></span><span class="zh">另获 RSS 2026 研讨会录用 · <a href="https://dex-manipulation.github.io/rss2026/">灵巧操作</a> · <a href="https://sites.google.com/view/rss2026sim2realws/home">缩小仿真到现实差距</a></span></p>
+  </div>
+</div>
+<div class="entry publication">
+  <div class="date">2021</div>
+  <div class="entry-body">
+    <p class="paper-title"><a href="https://ieeexplore.ieee.org/document/9665086">Powered Super Tail: A Terrain-Adaptive Wheel-legged Robotic Limb to Assist Human’s Load Carriage</a></p>
+    <p class="authors">Yanzhen Xiang, Xiaoyu Yan, Hanqi Su, Nuo Chen, Shangkun Guo, <strong>Jielin Wu</strong>, Yuquan Leng, Chenglong Fu</p>
+    <p class="paper-details">IEEE M2VIP 2021 · <span class="en">pp. 676–681</span><span class="zh">第 676–681 页</span> · <a href="https://doi.org/10.1109/M2VIP49856.2021.9665086">DOI</a></p>
+  </div>
+</div>
+<p class="contribution-note"><span class="en">* Equal contribution</span><span class="zh">* 共同贡献</span></p>
 </section>
 <section class="section" id="appointments">
 <h2><span class="en">Research Experience</span><span class="zh">科研经历</span></h2>
-<div class="entry "><div class="date"><span class="en">2026.05 — Present</span><span class="zh">2026.05 — 至今</span></div><div class="entry-body"><div class="entry-title"><a href="https://group.iiis.tsinghua.edu.cn/~marslab/"><span class="en">MARS Lab, Tsinghua University</span><span class="zh">清华大学 MARS Lab</span></a></div>
-<div class="entry-sub"><span class="en">Research Assistant · Advisor: <a href="https://hangzhaomit.github.io/">Prof. Hang Zhao</a></span><span class="zh">研究助理 · 指导老师：<a href="https://hangzhaomit.github.io/">赵行老师</a></span></div>
-<div class="entry-sub"><span class="en">Institute for Interdisciplinary Information Sciences (IIIS)</span><span class="zh">清华大学交叉信息研究院</span></div>
+<div class="entry "><div class="date"><span class="en">2026.05–Present</span><span class="zh">2026.05–至今</span></div><div class="entry-body"><div class="entry-title"><a href="https://group.iiis.tsinghua.edu.cn/~marslab/"><span class="en">MARS Lab, Tsinghua University</span><span class="zh">清华大学 MARS Lab</span></a></div>
+<div class="entry-sub"><span class="en">Research Assistant · Institute for Interdisciplinary Information Sciences</span><span class="zh">交叉信息研究院 · 研究助理</span></div>
+<p><span class="en">Reinforcement learning for dexterous manipulation · Advisor: <a href="https://hangzhaomit.github.io/">Prof. Hang Zhao</a></span><span class="zh">基于强化学习的灵巧操作研究 · 导师：<a href="https://hangzhaomit.github.io/">赵行</a></span></p>
 </div></div>
-<div class="entry"><div class="date"><span class="en">2025.10 — Present</span><span class="zh">2025.10 — 至今</span></div>
+<div class="entry"><div class="date"><span class="en">2025.10–Present</span><span class="zh">2025.10–至今</span></div>
 <div class="entry-body"><div class="entry-title"><span class="en">Wuji Tech</span><span class="zh">舞肌科技</span></div>
 <div class="entry-sub"><span class="en">Reinforcement Learning Algorithm Intern</span><span class="zh">强化学习算法实习生</span></div>
 <ul class="en">
@@ -154,77 +193,34 @@
 </ul>
 </div></div>
 </section>
-<section class="section" id="interests">
-<h2><span class="en">Research Interests</span><span class="zh">研究兴趣</span></h2>
-<div class="entry "><div class="date"></div><div class="entry-body"><ul class="en">
-          <li>Towards dexterous manipulation beyond human-level performance</li>
-          <li>Learning generalizable manipulation skills through human demonstrations, reinforcement learning, and sim-to-real transfer</li>
-        </ul>
-<ul class="zh">
-          <li>迈向超越人类水平的灵巧操作</li>
-          <li>通过人类示教、强化学习与仿真到实物迁移，学习可泛化的操作技能</li>
-        </ul></div></div>
-</section>
-<section class="section" id="publications">
-<h2><span class="en">Publications</span><span class="zh">论文发表</span></h2>
-<div class="entry publication" id="dma"><div class="date">2026</div><div class="entry-body">
-<p class="publication-citation">Han Yang*, <strong>Jielin Wu*<span class="en"> (Project Lead)</span><span class="zh">（项目负责人）</span></strong>, Liang Heng*, Xiangrui Jiang, Siqiao Huang, Yide Liu, Guanqi He, Xiaohan Liu. <a href="https://dexmimicanything.github.io/">DexMimicAnything: Learning Generalizable In-Hand Manipulation Skills from Human Demonstrations</a>.</p>
-<div class="publication-venue"><a href="https://arxiv.org/abs/2611.39288">arXiv:2611.39288</a> · <span class="en">Preprint</span><span class="zh">预印本</span></div>
-<p class="publication-links"><a href="https://dexmimicanything.github.io/"><span class="en">Project</span><span class="zh">项目主页</span></a> · <a href="https://arxiv.org/pdf/2611.39288">PDF</a> · <span class="en">* Equal contribution</span><span class="zh">* 共同贡献</span></p>
-</div></div>
-<div class="entry publication"><div class="date">2026</div><div class="entry-body"><p class="publication-citation"><strong>Jielin Wu*</strong>, Shenzhe Yao*, Guanqi He*, Xiaohan Liu*, Zhaoqing Zeng, Xiangrui Jiang, Han Yang, Wentao Zhang, Hang Zhao. <a href="https://toporetarget2026.github.io/TopoRetarget/">TopoRetarget: Interaction-Preserving Retargeting for Dexterous Manipulation</a>.</p>
-<div class="publication-venue"><a href="https://openreview.net/forum?id=9w3PEC3XLg"><strong>CoRL 2026</strong></a> · <span class="en">Poster</span><span class="zh">海报论文</span></div>
-<p class="publication-note"><span class="en">Also accepted at two RSS 2026 workshops: <a href="https://dex-manipulation.github.io/rss2026/">Dexterous Manipulation</a>; <a href="https://sites.google.com/view/rss2026sim2realws/home">Closing the Sim2Real Gap</a>.</span><span class="zh">亦被 RSS 2026 两个研讨会录用：<a href="https://dex-manipulation.github.io/rss2026/">灵巧操作</a>；<a href="https://sites.google.com/view/rss2026sim2realws/home">缩小仿真到现实差距</a>。</span></p>
-<p class="publication-links"><a href="https://toporetarget2026.github.io/TopoRetarget/"><span class="en">Project</span><span class="zh">项目主页</span></a> · <a href="https://arxiv.org/pdf/2606.16272">PDF</a> · <a href="https://github.com/wuji-technology/toporetarget"><span class="en">Code</span><span class="zh">代码</span></a> · <span class="en">* Equal contribution</span><span class="zh">* 共同贡献</span></p></div></div>
-<div class="entry publication"><div class="date">2021</div><div class="entry-body"><p class="publication-citation">Yanzhen Xiang, Xiaoyu Yan, Hanqi Su, Nuo Chen, Shangkun Guo, <strong>Jielin Wu</strong>, Yuquan Leng, Chenglong Fu. <a href="https://ieeexplore.ieee.org/document/9665086">Powered Super Tail: A Terrain-Adaptive Wheel-legged Robotic Limb to Assist Human’s Load Carriage</a>.</p>
-<div class="publication-venue"><strong>IEEE M2VIP 2021</strong> · 676–681</div>
-
-<p class="publication-links"><a href="https://ieeexplore.ieee.org/document/9665086"><span class="en">Paper</span><span class="zh">论文</span></a> · <a href="https://doi.org/10.1109/M2VIP49856.2021.9665086">DOI</a></p></div></div>
-</section>
 <section class="section" id="research">
-<h2><span class="en">Research Projects</span><span class="zh">研究课题</span></h2>
-<div class="entry "><div class="date"><span class="en">2024.09 — Present</span><span class="zh">2024.09 — 至今</span></div><div class="entry-body"><div class="entry-title"><span class="en">Dexterous Manipulation Research</span><span class="zh">灵巧操作研究</span></div>
-<div class="entry-sub"><span class="en">Graduate Researcher · Advisor: Prof. Max Q.-H. Meng</span><span class="zh">硕士研究生 · 导师：孟庆虎 教授</span></div>
-<div class="entry-sub"><span class="en">Shenzhen Key Lab of Perception &amp; Intelligence, Southern University of Science and Technology</span><span class="zh">深圳市感知与智能重点实验室（南方科技大学）</span></div>
-<ul class="en"><li>Investigating data-driven approaches to dexterous in-hand manipulation, combining imitation learning from human demonstrations with reinforcement learning fine-tuning</li></ul>
-<ul class="zh"><li>研究数据驱动的灵巧手内操作方法，结合人手示教的模仿学习与强化学习微调</li></ul>
-</div></div>
-<div class="entry "><div class="date">2022.01 — 2022.08</div><div class="entry-body"><div class="entry-title"><span class="en">Rail Light-Band Image Acquisition System</span><span class="zh">钢轨光带图像采集系统研究</span></div>
-<div class="entry-sub"><span class="en">Undergraduate Research Assistant · Mechanism Design</span><span class="zh">本科科研助理 · 机构设计与实验</span></div>
-<div class="entry-sub"><span class="en">Intelligent Sensing Exploration &amp; Engineering Lab, Southern University of Science and Technology</span><span class="zh">智能传感探索与工程实验室，南方科技大学</span></div>
-<ul class="en"><li>Designed the image-capture mechanism for the "Rail Light-Band Acquisition System"; conducted experimental validation</li></ul>
-<ul class="zh"><li>负责「钢轨光带图像采集系统」采集机构设计与实验验证</li></ul>
-</div></div>
-<div class="entry "><div class="date">2021.08 — 2022.01</div><div class="entry-body"><div class="entry-title"><span class="en">Wearable Motion-Assist Device Design</span><span class="zh">人体运动辅助可穿戴设备设计</span></div>
-<div class="entry-sub"><span class="en">Undergraduate Research Assistant · Mechanical Design</span><span class="zh">本科科研助理 · 结构设计方向</span></div>
-<div class="entry-sub"><span class="en">Shenzhen Key Lab of Bionic Robotics &amp; Intelligent Systems, Southern University of Science and Technology</span><span class="zh">深圳市仿生机器人与智能系统重点实验室，南方科技大学</span></div>
-<ul class="en">
-            <li>Designed the "SuperTail" wearable motion-assist device and experimental test platform</li>
-
-          </ul>
-<ul class="zh">
-            <li>设计"超级尾"人体运动辅助可穿戴设备及实验平台</li>
-
-          </ul>
-</div></div>
-</section>
-<section class="section" id="projects">
-<h2><span class="en">Selected Projects</span><span class="zh">科研项目</span></h2>
-<div class="entry "><div class="date"></div><div class="entry-body"><div class="entry-title"><span class="en">Force-feedback Haptic Glove</span><span class="zh">力反馈触觉手套</span></div>
-<div class="entry-sub"><span class="en">Haptic Teleoperation &amp; Demonstration Collection</span><span class="zh">力反馈遥操作与示教数据采集</span></div>
-<ul class="en"><li>Built a haptic glove system spanning mechanism design, PCB, and STM32 firmware</li><li>Implemented real-time inverse kinematics and collision force feedback in MuJoCo to support teleoperation and demonstration collection</li></ul>
-<ul class="zh"><li>完成力反馈手套系统的机构设计、电路设计与 STM32 固件开发</li><li>基于 MuJoCo 实现实时逆运动学与碰撞力反馈，支持遥操作与示教数据采集</li></ul>
-<div class="entry-sub"><a href="haptic-glove.gif"><span class="en">View demonstration</span><span class="zh">查看项目演示</span></a></div></div></div>
+<h2><span class="en">Selected Research Projects</span><span class="zh">代表性研究项目</span></h2>
+<div class="entry">
+  <div class="date"><span class="en">2024.09–Present</span><span class="zh">2024.09–至今</span></div>
+  <div class="entry-body"><p class="entry-title"><span class="en">Learning In-Hand Manipulation</span><span class="zh">手内灵巧操作学习</span></p><p class="entry-sub"><span class="en">Graduate Researcher · Shenzhen Key Lab of Perception &amp; Intelligence, SUSTech</span><span class="zh">硕士研究生 · 南方科技大学深圳市感知与智能重点实验室</span></p><p><span class="en">Fine-tuning policies learned from human demonstrations with reinforcement learning.</span><span class="zh">从人手示教中学习策略，再通过强化学习微调。</span></p></div>
+</div>
+<div class="entry">
+  <div class="date">2022.01–2022.08</div>
+  <div class="entry-body"><p class="entry-title"><span class="en">Rail Light-Band Imaging</span><span class="zh">钢轨光带成像</span></p><p class="entry-sub"><span class="en">Undergraduate Research Assistant · Intelligent Sensing Exploration &amp; Engineering Lab, SUSTech</span><span class="zh">本科科研助理 · 南方科技大学智能传感探索与工程实验室</span></p><p><span class="en">Designed and tested the image acquisition mechanism.</span><span class="zh">设计并验证图像采集机构。</span></p></div>
+</div>
+<div class="entry">
+  <div class="date">2021.08–2022.01</div>
+  <div class="entry-body"><p class="entry-title"><span class="en">Wearable Motion Assistance</span><span class="zh">可穿戴运动辅助</span></p><p class="entry-sub"><span class="en">Undergraduate Research Assistant · Shenzhen Key Lab of Bionic Robotics &amp; Intelligent Systems, SUSTech</span><span class="zh">本科科研助理 · 南方科技大学深圳市仿生机器人与智能系统重点实验室</span></p><p><span class="en">Designed the SuperTail assistive device and its experimental test platform.</span><span class="zh">设计 SuperTail 助力装置及其实验平台。</span></p></div>
+</div>
+<div class="entry" id="projects">
+  <div class="date"></div>
+  <div class="entry-body"><p class="entry-title"><span class="en">Force-Feedback Haptic Glove</span><span class="zh">力反馈触觉手套</span></p><p><span class="en">Built the mechanism, PCB and STM32 firmware. Implemented real-time inverse kinematics and collision force feedback in MuJoCo for teleoperation and demonstration collection. <a href="haptic-glove.gif">Demo</a></span><span class="zh">设计机构与电路板，开发 STM32 固件。在 MuJoCo 中实现实时逆运动学与碰撞力反馈，用于遥操作和示教采集。<a href="haptic-glove.gif">演示</a></span></p></div>
+</div>
 </section>
 <section class="section" id="honors">
 <h2><span class="en">Honors and Awards</span><span class="zh">荣誉与获奖</span></h2>
 <div class="entry "><div class="date">2024</div><div class="entry-body"><span class="en">Outstanding Graduate, Southern University of Science and Technology</span><span class="zh">南方科技大学优秀毕业生</span></div></div>
-<div class="entry "><div class="date">2023</div><div class="entry-body"><span class="en">RoboMaster - <a href="https://www.robomaster.com/zh-CN/resource/pages/announcement/1651">Outstanding Captain Award</a> (national)</span><span class="zh">RoboMaster - <a href="https://www.robomaster.com/zh-CN/resource/pages/announcement/1651">优秀队长</a>（全国个人奖项）</span></div></div>
-<div class="entry "><div class="date">2021 - 2023</div><div class="entry-body"><span class="en">RoboMaster: National 1st Prize ×2, 3rd ×1; Regional 1st ×2, 2nd ×1; League ×4</span><span class="zh">RoboMaster：国家级一等奖 2 项、三等奖 1 项；省级一等奖 2 项、二等奖 1 项、三等奖 4 项</span></div></div>
+<div class="entry "><div class="date">2023</div><div class="entry-body"><span class="en">RoboMaster · <a href="https://www.robomaster.com/zh-CN/resource/pages/announcement/1651">Outstanding Captain Award</a> (national)</span><span class="zh">RoboMaster - <a href="https://www.robomaster.com/zh-CN/resource/pages/announcement/1651">优秀队长</a>（全国个人奖项）</span></div></div>
+<div class="entry "><div class="date">2021–2023</div><div class="entry-body"><span class="en">RoboMaster · National 1st ×2, 3rd ×1 · Regional 1st ×2, 2nd ×1 · 4 other awards</span><span class="zh">RoboMaster · 全国一等奖 2 项、三等奖 1 项，省级一等奖 2 项、二等奖 1 项，另获 4 项。</span></div></div>
 </section>
 <section class="section" id="patent">
 <h2><span class="en">Patent</span><span class="zh">专利</span></h2>
-<div class="entry "><div class="date"></div><div class="entry-body"><span class="en">Tennis Ball Launcher. CN116870450A.</span><span class="zh">网球发射机。CN116870450A。</span></div></div>
+<p><span class="en">Tennis Ball Launcher</span><span class="zh">网球发射机</span> · CN116870450A</p>
 </section>
 </main>
 <script>
