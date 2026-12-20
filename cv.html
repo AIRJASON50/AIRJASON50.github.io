@@ -27,79 +27,89 @@
       font-weight: 700;
       font-display: swap;
     }
+    :root {
+      --ink: #162830;
+      --muted: #4e5d62;
+      --accent: #006760;
+      --rule: #c7d6d4;
+      --serif: "CV Serif", "Noto Serif CJK SC", "Songti SC", SimSun, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "Noto Sans CJK SC", "PingFang SC", sans-serif;
+    }
     * { box-sizing: border-box; }
-    html { color: #111; background: #fff; }
-    body { margin: 0; font: 15px/1.46 "CV Serif", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif; }
+    body { margin: 0; color: var(--ink); background: #f2f5f4; font: 15px/1.5 var(--sans); }
     html[lang="zh"] .en, html[lang="en"] .zh { display: none; }
-    a { color: #164eb5; text-decoration: none; overflow-wrap: anywhere; }
+    a { color: var(--accent); text-decoration: none; text-underline-offset: .2em; overflow-wrap: anywhere; }
     a:hover { text-decoration: underline; }
-    a:focus-visible, button:focus-visible { outline: 2px solid #164eb5; outline-offset: 4px; }
-    button { font: inherit; cursor: pointer; }
-    .cv-tools { max-width: 774px; margin: 24px auto 0; padding: 0 40px; display: flex; align-items: center; gap: 18px; font-size: 13px; }
-    .cv-tools > a { margin-right: auto; }
-    .cv-tools button { color: #164eb5; background: #fff; border: 1px solid #b9b9b9; border-radius: 3px; padding: 4px 8px; }
-    .lang-switch { display: flex; gap: 4px; }
-    .lang-switch button[aria-pressed="true"] { color: #111; border-color: #111; }
-    .resume { --date-width: 116px; --column-gap: 15px; max-width: 774px; margin: 36px auto 56px; padding: 0 40px; }
-    .cv-header { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 20px; padding-bottom: 14px; border-bottom: 1px solid #d9d9d9; }
-    h1 { font-size: 36px; line-height: 1.12; font-weight: 600; margin: 0; }
-    .contact { font-size: .9em; font-style: normal; text-align: end; }
-    .contact-row { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 2px 14px; }
-    .contact-row + .contact-row { margin-top: 2px; }
-    h2 { font-size: 19px; line-height: 1.2; font-weight: 700; margin: 21px 0 10px; break-after: avoid; }
-    .entry { display: grid; grid-template-columns: var(--date-width) minmax(0, 1fr); align-items: baseline; column-gap: var(--column-gap); margin: 0 0 11px; break-inside: avoid; }
-    .date { color: #494949; font-size: .9em; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
-    .date small { display: block; font-size: .92em; }
-    .entry-title { font-weight: 600; }
-    .entry-title a { color: inherit; }
-    .entry-sub { margin-top: 1px; color: #383838; }
-    ul { margin: 3px 0 0; padding-left: 17px; }
-    li { margin: 2px 0; }
-    p { margin: 0; }
-    .publication { margin-bottom: 12px; }
-    .paper-title { font-weight: 600; line-height: 1.24; }
-    .paper-title a { color: inherit; }
-    .authors { margin-top: 2px; }
-    .paper-details, .paper-note, .contribution-note { font-size: .92em; color: #454545; }
-    .paper-details, .paper-note { margin-top: 2px; }
-    .school-name, .contribution-note { margin-inline-start: calc(var(--date-width) + var(--column-gap)); }
-    .school-name { margin-bottom: 3px; }
-    #research .entry { margin-bottom: 1.05em; }
-    #research .entry-body p + p { margin-top: 2px; }
-    .plain .entry { margin-bottom: 5px; }
-    strong { font-weight: 700; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    button { cursor: pointer; font: inherit; color: inherit; border: none; background: none; padding: 5px; }
+    .cv-tools { max-width: 875px; margin: 20px auto; display: flex; align-items: center; gap: 20px; font-size: 14px; padding: 0 8px; }
+    #home-link { margin-right: auto; }
+    .lang-switch { display: flex; gap: 6px; }
+    .lang-switch button[aria-pressed="true"] { color: var(--accent); font-weight: 700; box-shadow: inset 0 -2px; }
+    a[download] { display: block; color: white; padding: 6px 14px; border-radius: 4px; background: var(--accent); }
+    .resume { --date: 119px; --gap: 22px; max-width: 875px; margin: 0 auto 60px; padding: 46px 54px 56px; background: white; box-shadow: 0 2px 14px #1a302809; }
+    .cv-header { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding-bottom: 21px; border-bottom: 2px solid var(--ink); }
+    h1, h2, p { margin: 0; }
+    h1, h2, .paper-title { font-family: var(--serif); font-weight: 600; }
+    h1 { font-size: 44px; line-height: 1.15; letter-spacing: -.025em; }
+    .contact { font-style: normal; font-size: .9em; }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 3px 15px; justify-content: flex-end; }
+    .contact-row + .contact-row { margin-top: 3px; }
+    h2 { display: flex; gap: 15px; align-items: center; font-size: 23px; line-height: 1.2; color: var(--accent); margin: 27px 0 14px; break-after: avoid; }
+    h2::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+    #interests p { text-wrap: pretty; }
+    .entry { display: grid; grid-template-columns: var(--date) minmax(0,1fr); align-items: baseline; gap: var(--gap); margin-bottom: 14px; break-inside: avoid; }
+    .date { color: var(--muted); font-size: .89em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .date small { display: block; font-size: .95em; }
+    .entry-title, strong { font-weight: 700; }
+    .entry-title a, .paper-title a { color: inherit; }
+    .entry-sub, .authors, .contribution-note, .paper-note, .paper-details { color: var(--muted); font-size: .94em; }
+    .entry-sub, .authors, .paper-details, .paper-note, #research .entry-body p + p { margin-top: 3px; }
+    .paper-note a, #appointments li a { white-space: nowrap; }
+    .paper-title { font-size: 1.15em; line-height: 1.25; text-wrap: pretty; }
+    .authors strong { color: var(--ink); }
+    ul { padding-left: 17px; margin: 5px 0 0; }
+    li + li { margin-top: 4px; }
+    li::marker { color: var(--accent); }
+    .school-name, .contribution-note { margin-inline-start: calc(var(--date) + var(--gap)); }
+    .school-name { margin-bottom: 4px; }
+    .contribution-note { margin-top: -.3em; font-size: .85em; }
+    @media screen and (max-width: 880px) {
+      .resume { padding: 32px 4.5vw; margin-bottom: 0; }
+      .cv-tools { padding: 0 4vw; }
+    }
+    @media screen and (max-width: 650px) {
+      .cv-tools { margin: 12px auto; flex-wrap: wrap; gap: 8px 16px; }
+      .cv-tools > a { flex-basis: 100%; }
+      .cv-header { align-items: flex-start; flex-direction: column; }
+      h1 { font-size: 35px; }
+      h2 { font-size: 21px; }
+      .contact-row { justify-content: flex-start; gap: 3px 12px; }
+      .entry { grid-template-columns: minmax(0, 1fr); gap: 2px; margin-bottom: 18px; }
+      .date:empty { display: none; }
+      .date small { display: inline; margin-left: .4em; }
+      .school-name, .contribution-note { margin-inline-start: 0; }
+    }
     @page {
       size: A4;
-      margin: 15mm 18mm;
-      @bottom-center { content: counter(page); font: 9pt "CV Serif", Georgia, serif; color: #111; }
+      margin: 15mm 17mm;
+      @bottom-center { content: counter(page); color: #4e5d62; font: 9pt "CV Serif", Georgia, serif; }
     }
     @media print {
-      body { font-size: 11pt; line-height: 1.38; }
-      html[lang="zh"] body { line-height: 1.47; }
+      body { background: white; font-size: 10.5pt; line-height: 1.34; print-color-adjust: exact; }
       .cv-tools { display: none; }
-      .resume { --date-width: 81pt; --column-gap: 12pt; width: auto; max-width: none; margin: 0; padding: 0; }
-      h1 { font-size: 27pt; }
-      h2 { font-size: 14pt; margin-top: 10pt; margin-bottom: 5pt; }
+      .resume { --date: 78pt; --gap: 11pt; max-width: none; padding: 0; margin: 0; box-shadow: none; }
       .cv-header { padding-bottom: 8pt; }
-      .entry { margin-bottom: 5pt; }
-      .date { font-size: 9.5pt; }
-      .publication { margin-bottom: 7pt; }
+      h1 { font-size: 27pt; }
+      h2 { font-size: 14pt; margin: 10pt 0 6pt; }
+      .entry { margin-bottom: 6pt; }
+      .entry-sub, .authors, .paper-details, .paper-note { margin-top: 1.3pt; }
+      .paper-title { font-size: 11.5pt; }
+      li + li { margin-top: 2pt; }
       #research { break-before: page; }
-      a { color: #164eb5; }
-    }
-    @media screen and (max-width: 600px) {
-      body { font-size: 15px; }
-      .cv-tools { margin-top: 18px; padding: 0 20px; gap: 10px; flex-wrap: wrap; }
-      .cv-tools > a { flex-basis: 100%; }
-      .resume { margin: 28px auto 40px; padding: 0 20px; }
-      .cv-header { gap: 10px; }
-      h1 { font-size: clamp(25px, 6vw, 32px); }
-      .contact-row { gap: 2px 10px; }
-      .entry { grid-template-columns: minmax(0, 1fr); gap: 3px; margin-bottom: 16px; }
-      .date { color: #444; font-size: 13px; }
-      .date:empty { display: none; }
-      .date small { display: inline; margin-inline-start: .3em; }
-      .school-name, .contribution-note { margin-inline-start: 0; }
+      #research, #honors, #patent { font-size: 11pt; line-height: 1.55; }
+      #research .entry, #honors .entry { margin-bottom: 12pt; }
+      #research h2, #honors h2, #patent h2 { margin: 17pt 0 11pt; }
     }
   </style>
 </head>
@@ -110,7 +120,7 @@
     <button type="button" onclick="setLang('en')" aria-pressed="true">EN</button>
     <button type="button" onclick="setLang('zh')" aria-pressed="false">中文</button>
   </div>
-  <span><a class="en" href="Jielin_Wu_CV_en.pdf?v=20261220-7" download>Download PDF</a><a class="zh" href="Jielin_Wu_CV_zh.pdf?v=20261220-7" download>下载 PDF</a></span>
+  <span><a class="en" href="Jielin_Wu_CV_en.pdf?v=20261220-8" download>Download PDF</a><a class="zh" href="Jielin_Wu_CV_zh.pdf?v=20261220-8" download>下载 PDF</a></span>
   <button type="button" onclick="window.print()"><span class="en">Print</span><span class="zh">打印</span></button>
 </nav>
 <main class="resume">
@@ -131,6 +141,26 @@
 <section class="section" id="interests">
 <h2><span class="en">Research Interests</span><span class="zh">研究方向</span></h2>
 <p><span class="en">My goal is to build models that surpass human performance in dexterous in-hand manipulation.<br>My work spans learning from demonstration, reinforcement learning, and sim-to-real transfer.</span><span class="zh">我关注超越人类级别的手内灵巧操作模型。<br>我结合人类示教和强化学习训练策略，并研究 sim2real transfer。</span></p>
+</section>
+<section class="section" id="appointments">
+<h2><span class="en">Research Experience</span><span class="zh">科研经历</span></h2>
+<div class="entry"><div class="date"><span class="en">2026.05–Present</span><span class="zh">2026.05–至今</span></div><div class="entry-body"><div class="entry-title"><a href="https://group.iiis.tsinghua.edu.cn/~marslab/"><span class="en">MARS Lab, Tsinghua University</span><span class="zh">清华大学 MARS Lab</span></a></div>
+<div class="entry-sub"><span class="en">Research Assistant · Institute for Interdisciplinary Information Sciences</span><span class="zh">交叉信息研究院 · 研究助理</span></div>
+<p><span class="en">Reinforcement learning for dexterous manipulation · <a href="https://hangzhaomit.github.io/">Prof. Hang Zhao</a></span><span class="zh">基于强化学习的灵巧操作研究 · <a href="https://hangzhaomit.github.io/">赵行</a>课题组</span></p>
+</div></div>
+<div class="entry"><div class="date"></div>
+<div class="entry-body"><div class="entry-title"><span class="en">Dexterous Manipulation</span><span class="zh">灵巧操作研究</span></div>
+<ul class="en">
+  <li>Led <a href="https://dexmimicanything.github.io/">DexMimicAnything</a>. Built the data collection system and oversaw policy training, hardware deployment, and evaluation.</li>
+  <li>Co-developed and open-sourced <a href="https://toporetarget2026.github.io/TopoRetarget/">TopoRetarget</a> for hand motion retargeting.</li>
+  <li>Led development of an RL platform for dexterous manipulation and released a <a href="https://www.xiaohongshu.com/explore/6ae30af3000000002c0013c9?xsec_token=ABI7vklZC547SQaQDrraD6Z9bY2940ZoulLns_uu5Q-l0=&amp;xsec_source=pc_user">pen-spinning demo</a>. Contributed to <a href="https://github.com/wuji-technology/wuji-mjlab">WUJI-MJLab</a>.</li>
+</ul>
+<ul class="zh">
+  <li>主导 <a href="https://dexmimicanything.github.io/">DexMimicAnything</a>，搭建数据采集系统，统筹训练、真机部署与评测。</li>
+  <li>作为核心开发者，参与灵巧手动作重定向方法 <a href="https://toporetarget2026.github.io/TopoRetarget/">TopoRetarget</a> 的研发与开源。</li>
+  <li>主导灵巧手强化学习平台研发，带队发布<a href="https://www.xiaohongshu.com/explore/6ae30af3000000002c0013c9?xsec_token=ABI7vklZC547SQaQDrraD6Z9bY2940ZoulLns_uu5Q-l0=&amp;xsec_source=pc_user">转笔演示</a>。参与开发 <a href="https://github.com/wuji-technology/wuji-mjlab">WUJI-MJLab</a>。</li>
+</ul>
+</div></div>
 </section>
 <section class="section" id="education">
 <h2><span class="en">Education</span><span class="zh">教育背景</span></h2>
@@ -172,27 +202,6 @@
   </div>
 </div>
 <p class="contribution-note"><span class="en">* Equal contribution</span><span class="zh">* 同等贡献</span></p>
-</section>
-<section class="section" id="appointments">
-<h2><span class="en">Research Experience</span><span class="zh">科研经历</span></h2>
-<div class="entry"><div class="date"><span class="en">2026.05–Present</span><span class="zh">2026.05–至今</span></div><div class="entry-body"><div class="entry-title"><a href="https://group.iiis.tsinghua.edu.cn/~marslab/"><span class="en">MARS Lab, Tsinghua University</span><span class="zh">清华大学 MARS Lab</span></a></div>
-<div class="entry-sub"><span class="en">Research Assistant · Institute for Interdisciplinary Information Sciences</span><span class="zh">交叉信息研究院 · 研究助理</span></div>
-<p><span class="en">Reinforcement learning for dexterous manipulation · <a href="https://hangzhaomit.github.io/">Prof. Hang Zhao</a></span><span class="zh">基于强化学习的灵巧操作研究 · <a href="https://hangzhaomit.github.io/">赵行</a>课题组</span></p>
-</div></div>
-<div class="entry"><div class="date"><span class="en">2025.10–Present</span><span class="zh">2025.10–至今</span></div>
-<div class="entry-body"><div class="entry-title"><span class="en">Wuji Technology</span><span class="zh">舞肌科技</span></div>
-<div class="entry-sub"><span class="en">Reinforcement Learning Intern</span><span class="zh">强化学习算法实习生</span></div>
-<ul class="en">
-  <li>Led <a href="https://dexmimicanything.github.io/">DexMimicAnything</a>. Built the data collection system and oversaw policy training, hardware deployment, and evaluation.</li>
-  <li>Co-developed and open-sourced <a href="https://toporetarget2026.github.io/TopoRetarget/">TopoRetarget</a> for hand motion retargeting.</li>
-  <li>Led development of an RL platform for dexterous manipulation and released a <a href="https://www.xiaohongshu.com/explore/6ae30af3000000002c0013c9?xsec_token=ABI7vklZC547SQaQDrraD6Z9bY2940ZoulLns_uu5Q-l0=&amp;xsec_source=pc_user">pen-spinning demo</a>. Contributed to <a href="https://github.com/wuji-technology/wuji-mjlab">WUJI-MJLab</a>.</li>
-</ul>
-<ul class="zh">
-  <li>主导 <a href="https://dexmimicanything.github.io/">DexMimicAnything</a>，搭建数据采集系统，统筹训练、真机部署与评测。</li>
-  <li>作为核心开发者，参与灵巧手动作重定向方法 <a href="https://toporetarget2026.github.io/TopoRetarget/">TopoRetarget</a> 的研发与开源。</li>
-  <li>主导灵巧手强化学习平台研发，带队发布<a href="https://www.xiaohongshu.com/explore/6ae30af3000000002c0013c9?xsec_token=ABI7vklZC547SQaQDrraD6Z9bY2940ZoulLns_uu5Q-l0=&amp;xsec_source=pc_user">转笔演示</a>。参与开发 <a href="https://github.com/wuji-technology/wuji-mjlab">WUJI-MJLab</a>。</li>
-</ul>
-</div></div>
 </section>
 <section class="section" id="research">
 <h2><span class="en">Research Projects</span><span class="zh">科研项目</span></h2>
